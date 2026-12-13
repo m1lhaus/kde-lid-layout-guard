@@ -1,0 +1,14 @@
+[Unit]
+Description=Keep the internal panel off while the laptop lid is closed
+Documentation=file:%h/Repository/kde-lid-layout-guard/README.md
+After=plasma-kwin_wayland.service
+PartOf=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/kde-lid-layout-guard.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=graphical-session.target
